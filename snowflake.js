@@ -45,8 +45,14 @@
 
   // --- Gestión de Tema ---
   function getThemeImage() {
-    const theme = localStorage.getItem("theme") || "light";
-    return theme === "dark" ? imgWhite : imgDark;
+    // The dark-mode class is painted before first paint, while localStorage is
+    // only written on window.onload: read the class so a first visit is right.
+    const isDark =
+      document.documentElement.classList.contains("dark-mode") ||
+      (document.body && document.body.classList.contains("dark-mode"));
+
+    // imgWhite holds the white snowflake (dark theme), imgDark the gray one.
+    return isDark ? imgWhite : imgDark;
   }
 
   function updateTheme() {
@@ -181,10 +187,7 @@
   // --- Eventos y Control ---
   function onResize() {
     if (resizeTimer) clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const oldH = cssHeight;
-      resize();
-    }, 200);
+    resizeTimer = setTimeout(resize, 200);
   }
 
   function onVisibilityChange() {
@@ -202,21 +205,21 @@
   async function init() {
     createCanvas();
 
-    // Cargar imágenes
-    const p1 = new Promise((r) => {
-      imgWhite.onload = r;
-      imgWhite.src = config.whiteSnowPath;
-    });
-    const p2 = new Promise((r) => {
-      imgDark.onload = r;
-      imgDark.src = config.darkSnowPath;
-    });
+    // Cargar imágenes. Un asset que falla no debe colgar la animación.
+    const load = (img, src) =>
+      new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = () => {
+          console.warn("Error cargando nieve", src);
+          resolve();
+        };
+        img.src = src;
+      });
 
-    try {
-      await Promise.all([p1, p2]);
-    } catch (e) {
-      console.warn("Error cargando nieve", e);
-    }
+    await Promise.all([
+      load(imgWhite, config.whiteSnowPath),
+      load(imgDark, config.darkSnowPath),
+    ]);
 
     updateTheme();
 
