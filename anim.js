@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     document.fonts.ready.then(() => {
 
         /* LOGO TEXT ART1*/
-        gsap.from("#art1 > p.spanish", {
+        gsap.from("#art1 > .spanish", {
             duration: 5,
             text: ""
         });

@@ -472,6 +472,14 @@
   user-select: none;
 }
 
+/* El lema del heroe es un <h2>: se anulan los valores por defecto del navegador
+   para conservar exactamente el aspecto que tenia el <p>. */
+#art1 h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 @media only screen and (max-width: 600px) {
   #art1 {
     font-size: 1rem;
