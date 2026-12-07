@@ -18,6 +18,12 @@ body.palette_two {
   pointer-events: none;
 }
 
+/* Los titulos de servicio son <h2>: se anulan los margenes por defecto del
+   navegador para conservar exactamente el espaciado anterior del <strong>. */
+h2.box-tittle {
+  margin: 0 0 25px;
+}
+
 @media only screen and (max-width: 900px) {
   .box-tittle {
     font-size: 36px;
