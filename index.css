@@ -517,6 +517,17 @@
   font-size: 2rem;
 }
 
+/* Los titulos de seccion son <h1>: se anulan los valores por defecto del
+   navegador para conservar exactamente el aspecto que tenia el <span>. */
+#art2 h1,
+#art3 h1,
+#art4 h1 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .dark-mode #art1,
 .dark-mode #art2,
 .dark-mode #art3,
