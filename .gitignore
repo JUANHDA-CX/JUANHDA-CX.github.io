@@ -6,3 +6,6 @@ docs/
 *.bak
 *.preformat.bak
 skills-lock.json
+
+# Local-only: kept on disk, never published
+AGENTS.md
