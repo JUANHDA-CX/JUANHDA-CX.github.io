@@ -12,3 +12,4 @@ Disallow: /.atl/
 Disallow: /EXTRA/
 
 Sitemap: https://juanhda-cx.github.io/sitemap.xml
+Sitemap: https://juanhda-cx.github.io/sitemap_index.xml
