@@ -226,48 +226,40 @@ const siteKeywords = {
 const pageMeta = {
   "index.html": {
     es: {
-      title: "Mega CX Studios | Inicio",
       description:
         "Mega CX Studios: diseño web, modelado 3D, edición de video y fotografía profesional. ¡Bienvenido!",
     },
     en: {
-      title: "Mega CX Studios | Home",
       description:
         "Mega CX Studios: web design, 3D modeling, professional video and photo editing. Welcome!",
     },
   },
   "services.html": {
     es: {
-      title: "Mega CX Studios | Servicios",
       description:
         "Descubre los servicios de Mega CX Studios: diseño web, modelado 3D, edición de video, fotografía y desarrollo.",
     },
     en: {
-      title: "Mega CX Studios | Services",
       description:
         "Discover Mega CX Studios services: web design, 3D modeling, video editing, photography and development.",
     },
   },
   "gallery.html": {
     es: {
-      title: "Mega CX Studios | Galería",
       description:
         "Explora el portafolio de Mega CX Studios: proyectos de diseño, modelado 3D, arte digital y más.",
     },
     en: {
-      title: "Mega CX Studios | Gallery",
       description:
         "Explore the Mega CX Studios portfolio: design projects, 3D modeling, digital art and more.",
     },
   },
   "contact.html": {
     es: {
-      title: "Mega CX Studios | Contacto",
       description:
         "Contacta con Mega CX Studios para tus proyectos de diseño web, modelado 3D y edición audiovisual.",
     },
     en: {
-      title: "Mega CX Studios | Contact",
       description:
         "Contact Mega CX Studios for your web design, 3D modeling and audiovisual editing projects.",
     },
@@ -282,7 +274,6 @@ function applyLanguageMeta(lang) {
   const meta = (pageMeta[page] || pageMeta["index.html"])[
     lang === "Spanish" ? "es" : "en"
   ];
-  document.title = meta.title;
   const description = document.querySelector('meta[name="description"]');
   if (description) {
     description.setAttribute("content", meta.description);
