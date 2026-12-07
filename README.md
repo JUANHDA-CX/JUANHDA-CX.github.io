@@ -1,3 +1,6 @@
+> **This repository now only redirects.** The site moved to <https://mega-cx-studios.github.io/>.
+> The full source lives at <https://github.com/mega-cx-studios/Mega-CX-Studios.github.io>.
+
 <h1 align="center">
   Mega CX Studios
 </h1>
